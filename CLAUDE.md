@@ -4,7 +4,7 @@ Serviço backend do time de Gente & Gestão para gerenciar colaboradores, depart
 
 ## Estado atual
 
-Fundação do repositório (PR 1). Ainda não existem PRD, spec, ADRs, código nem skills. Não escreva código de produção antes do esqueleto (PR 4) e do kit de skills (PR 6).
+PR 1 (fundação) concluído. Em andamento: PR 2 (PRD). Ainda não existem spec, ADRs, código nem skills. Não escreva código de produção antes do esqueleto (PR 4) e do kit de skills (PR 6).
 
 Atualize esta seção a cada PR.
 
