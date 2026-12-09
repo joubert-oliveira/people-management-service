@@ -1,0 +1,36 @@
+# Uso:
+#   docker compose up -d                        sobe só o PostgreSQL (para rodar a aplicação fora do Compose)
+#   docker compose --profile app up -d --build  sobe o PostgreSQL e a aplicação
+# Credenciais apenas para desenvolvimento local.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: people
+      POSTGRES_USER: people
+      POSTGRES_PASSWORD: people
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U people -d people"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    profiles: ["app"]
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/people
+      DB_USER: people
+      DB_PASSWORD: people
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres-data:
