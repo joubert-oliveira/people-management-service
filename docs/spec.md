@@ -1,6 +1,6 @@
 # Spec técnica: people-management-service
 
-> **Versão 1 (PR 3).** Contrato técnico derivado do PRD (`docs/prd.md`). Cada decisão tem um ADR em `docs/adr/`. As premissas técnicas da seção 13 foram redigidas pelo agente e precisam ser confirmadas pelo autor antes do merge.
+> **Versão 1 (PR 3).** Contrato técnico derivado do PRD (`docs/prd.md`). Cada decisão tem um ADR em `docs/adr/`. As premissas técnicas da seção 13 foram redigidas pelo agente e aceitas pelo autor (AI_USAGE, D35).
 
 ## 1. Stack
 
@@ -294,7 +294,7 @@ O `docker-compose.yml` sobe PostgreSQL e Kafka (um broker em modo KRaft). A apli
 
 ## 13. Premissas técnicas
 
-Redigidas pelo agente; confirmar ou alterar antes do merge.
+Redigidas pelo agente e aceitas pelo autor no PR 3 (AI_USAGE, D35).
 
 - **PT-01.** Tamanhos máximos: nome do colaborador 150, e-mail 254, nome do departamento 100, centro de custo 30, título do cargo 100.
 - **PT-02.** Desempate da ordenação por nome usando o id.
