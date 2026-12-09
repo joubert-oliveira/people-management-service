@@ -9,7 +9,8 @@ Uma linha por PR, atualizada no próprio PR.
 | PR | Fase | Quem produziu (skill, agente livre, eu, ambos) | Commits relevantes |
 |---|---|---|---|
 | 1 | Fundação do repositório | Agente livre, com revisão minha antes do commit | `9309fd9`, `bfc8921` (merge `414ad17`) |
-| 2 | PRD | Ambos: o agente perguntou as pendências e redigiu; eu decidi e revisei | _(preencher após o merge)_ |
+| 2 | PRD | Ambos: o agente perguntou as pendências e redigiu; eu decidi e revisei | `78436b4` (merge `a20405b`) |
+| 3 | Spec e ADRs | _(preencher)_ | _(preencher após o merge)_ |
 
 ## O que cada PR precisa mostrar
 

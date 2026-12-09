@@ -8,8 +8,8 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 
 | Ferramenta e modelo | Uso | Por quê |
 |---|---|---|
-| Claude (app desktop), Claude Opus 5.5 | Leitura do enunciado, planejamento em rodadas de perguntas, configuração do GitHub pelo navegador integrado, fundação do repositório (PR 1) | _(preencher)_ |
-| Claude Code, modelo _(preencher)_ | Desenvolvimento a partir do PR 2 | _(preencher)_ |
+| Claude (app desktop), Claude Opus 5.5 | Leitura do enunciado, planejamento em rodadas de perguntas, configuração do GitHub pelo navegador integrado, fundação do repositório (PR 1) e PRD (PR 2) | _(preencher)_ |
+| Claude Code, modelo _(preencher)_ | Desenvolvimento a partir do PR _(preencher)_ | _(preencher)_ |
 
 | Configuração do agente | Desde | Motivo |
 |---|---|---|
@@ -53,6 +53,7 @@ As decisões de arquitetura entram nesta tabela junto com os ADRs (PR 3).
 
 | # | O que o agente fez | Como detectei | Como corrigi | O que mudou para não se repetir |
 |---|---|---|---|---|
+| 1 | No PR 2, ao registrar as decisões D4 a D11, inseriu as linhas depois de uma linha em branco. No Markdown, elas deixaram de fazer parte da tabela de decisões e apareceram como texto solto. | Revisando o `AI_USAGE.md` antes do commit. | O agente removeu a linha em branco e conferiu a estrutura de todas as tabelas dos arquivos alterados: cabeçalho e mesmo número de colunas em cada linha. | Por enquanto, a conferência das tabelas é feita a cada edição. Candidata a virar checagem automática quando houver CI (PR 4). |
 
 ## 5. Evolução das skills
 
@@ -109,7 +110,8 @@ Como garanto a correção do que o agente entrega, além dos testes que ele mesm
 |---|---|---|---|
 | Planejamento e configuração do GitHub | 08/12 21:16 | 08/12 22:51 | ~1h35 |
 | PR 1: fundação | 08/12 22:51 | 08/12 23:49 | ~1h |
-| PR 2: PRD | 08/12 23:51 | _(preencher)_ | |
+| PR 2: PRD | 08/12 23:51 | 09/12 00:15 | ~25min |
+| PR 3: spec e ADRs | _(preencher)_ | _(preencher)_ | |
 
 - Tempo total aproximado: _(preencher no fim)_
 - Percentual estimado de código escrito por agentes: _(preencher no fim)_
