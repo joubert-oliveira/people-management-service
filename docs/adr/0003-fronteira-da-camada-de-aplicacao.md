@@ -1,6 +1,6 @@
 # ADR-0003: Spring permitido na aplicação e casos de uso devolvendo DTOs
 
-- **Status:** Aceito
+- **Status:** Aceito. Complementado pelo [ADR-0022](0022-excecoes-traduzidas-pela-aplicacao.md).
 - **Data:** 09/12/2026
 
 ## Contexto
