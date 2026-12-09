@@ -28,6 +28,7 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | Configuração do GitHub: ruleset da `main`, secret scanning e push protection | Agente, pelo navegador | Tarefa operacional. A confirmação em duas etapas eu digitei. |
 | Fundação do repositório (PR 1) | Agente livre, com revisão minha antes do commit | Ainda não existem skills, e a estrutura é pequena o bastante para revisar por inteiro. |
 | PRD (PR 2) | Ambos: o agente perguntou as pendências de negócio e redigiu; eu decidi as regras e revisei | As regras de negócio são decisão minha; a redação e a rastreabilidade (ids de regras e critérios de aceite) podem ser delegadas. |
+| Spec e ADRs (PR 3) | Ambos: o agente perguntou em cinco rodadas e redigiu a spec e os 21 ADRs; eu decidi e revisei | As decisões técnicas são minhas; a redação, a rastreabilidade com o PRD e o passo a passo de teste de cada ADR podem ser delegados. |
 
 **Como foi o início, antes das skills:** os PRs 1 a 5 (fundação, PRD, spec e ADRs, esqueleto com salvaguardas, configuração do agente) são feitos sem skills. As skills são criadas no PR 6, antes da primeira feature (PR 7), porque o enunciado exige que elas construam partes do sistema.
 
@@ -46,8 +47,30 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | D9 | Regras de cadastro | Listou as opções sem recomendar | Nível em lista fechada (Junior, Pleno, Senior); nome de departamento e centro de custo únicos; centro de custo em texto livre; colaborador exige departamento e cargo existentes | A lista fechada de níveis evita variações como "Sr", "Senior" e "Sênior" para a mesma coisa. Nome de departamento e centro de custo são únicos porque cada um identifica o departamento em relatórios e na contabilidade. O centro de custo ficou em texto livre porque o enunciado não define formato e cada empresa usa o seu. Exigir departamento e cargo existentes impede colaborador ligado a algo que não existe. | `docs/prd.md` RN-01 a RN-07 |
 | D10 | DELETE de colaborador já inativo ou inexistente | Listou as opções (204, 409 ou 422 para inativo) sem recomendar | 204 sem novo evento; 404 para inexistente                                                                                                                                        | Repetir um DELETE não deveria ser erro: se a primeira chamada estourou o tempo e o cliente tenta de novo, o resultado esperado é o mesmo, o colaborador inativo. Por isso 204 e nenhum evento novo, o que também evita histórico duplicado. Já um id que não existe é erro de quem chamou, e o 404 deixa isso claro. | `docs/prd.md` RN-11 |
 | D11 | Premissas não cobertas pelo enunciado nem pelas decisões | Redigiu as premissas P-01 a P-08 | _Aceitas_                                                                                                                                                                        | São consequências diretas das outras regras ou o comportamento mais comum num cadastro de RH. Deixá-las escritas evita que o agente decida sozinho na hora de implementar. | `docs/prd.md` seção 6 |
-
-As decisões de arquitetura entram nesta tabela junto com os ADRs (PR 3).
+| D12 | Arquitetura e camadas | Listou Clean e Hexagonal sem recomendar | Hexagonal, com as quatro camadas do enunciado | _(preencher)_ | `docs/adr/` ADR-0001 |
+| D13 | Onde ficam as portas | Listou as opções sem recomendar; apontou que a porta usada pelo serviço de unicidade precisa ficar no domínio | Portas de saída no domínio, de entrada na aplicação | _(preencher)_ | `docs/adr/` ADR-0002 |
+| D14 | Limites da camada de aplicação | Listou as opções sem recomendar | Pode usar Spring (`@Service`, `@Transactional`); casos de uso devolvem DTOs | _(preencher)_ | `docs/adr/` ADR-0003 |
+| D15 | Persistência sem framework no domínio | Listou as opções sem recomendar (mapper manual, MapStruct, `orm.xml`) | Entidades JPA separadas, com mapper manual | _(preencher)_ | `docs/adr/` ADR-0004 |
+| D16 | Geração dos identificadores | Listou as opções sem recomendar | UUID gerado no domínio | _(preencher)_ | `docs/adr/` ADR-0005 |
+| D17 | Quem cria os eventos de domínio | Listou as opções sem recomendar | O agregado registra; o caso de uso publica | _(preencher)_ | `docs/adr/` ADR-0006 |
+| D18 | Onde garantir a unicidade | Listou as opções sem recomendar | Serviço de domínio e constraint no banco | _(preencher)_ | `docs/adr/` ADR-0007 |
+| D19 | Mensageria, tópicos e chave | Listou as opções sem recomendar; lembrou da falta de experiência prática com brokers | Kafka, um tópico por evento, `employeeId` como chave | _(preencher)_ | `docs/adr/` ADR-0008 |
+| D20 | Dados pessoais em eventos e logs | Listou as opções sem recomendar; lembrou que logs têm acesso mais amplo que o banco | Payload com snapshot completo; logs só com ids, tipo e status | _(preencher)_ | `docs/adr/` ADR-0009 |
+| D21 | Outbox | Listou as opções sem recomendar; depois, ao revisar o prazo, ofereceu tirá-lo do escopo para ganhar tempo | Manter o Outbox, com relay por polling | _(preencher)_ | `docs/adr/` ADR-0010 |
+| D22 | Duplicatas e formato do histórico | Listou as opções sem recomendar | Deduplicar pelo id do evento; histórico com tipo e payload JSON | _(preencher)_ | `docs/adr/` ADR-0011 |
+| D23 | Execução sem container | Listou as opções sem recomendar | Perfil `standalone` com H2 e Spring Events, mantendo o Outbox | _(preencher)_ | `docs/adr/` ADR-0012 |
+| D24 | Banco, migrations e coluna JSON | Listou as opções sem recomendar; propôs a coluna normalizada para a unicidade que ignora maiúsculas | PostgreSQL como padrão, H2 sem container, Flyway, JSON em texto | _(preencher)_ | `docs/adr/` ADR-0013 |
+| D25 | Versionamento e documentação da API | Listou as opções sem recomendar | Versão na URI (`/api/v1`); springdoc gerando o Swagger a partir do código | _(preencher)_ | `docs/adr/` ADR-0014 |
+| D26 | Formato de erro e códigos HTTP | Listou as opções sem recomendar | Problem Details; 409 para duplicidade, 422 para referência inexistente | _(preencher)_ | `docs/adr/` ADR-0015 |
+| D27 | Página acima de 100 itens | Listou as opções sem recomendar | Reduzir a 100 | _(preencher)_ | `docs/adr/` ADR-0016 |
+| D28 | Versões e build | Listou as combinações de versões, com o fim do suporte do Boot 3.5 e o Java da IDE como contexto, sem recomendar | Java 21, Spring Boot 4.2, Gradle com Kotlin DSL | _(preencher)_ | `docs/adr/` ADR-0017 |
+| D29 | Testes que o agente roda ao fim da tarefa | Listou as opções sem recomendar | Unitários e ArchUnit; integração só no CI | _(preencher)_ | `docs/adr/` ADR-0018 |
+| D30 | Salvaguardas automáticas | Listou as opções sem recomendar | ArchUnit, JaCoCo com 80% (sem `main` e configuração), Spotless com google-java-format, CI obrigatório no ruleset | _(preencher)_ | `docs/adr/` ADR-0019 |
+| D31 | Fluxo de trabalho no Git | Propôs Conventional Commits; listou as estratégias de merge sem recomendar | Branches semânticas, Conventional Commits, merge commit | _(preencher)_ | `docs/adr/` ADR-0020 |
+| D32 | Recorte e conteúdo das skills, configuração do agente | Listou as opções sem recomendar; depois sugeriu as cinco skills por camada | Skills por camada com exemplos, checklists e scripts; `CLAUDE.md`, permissões, três hooks e subagente revisor | _(preencher)_ | `docs/adr/` ADR-0021 |
+| D33 | Formato e granularidade dos ADRs | Listou as opções (um por decisão ou agrupados; Nygard, MADR ou enxuto). Ao escrever, juntou facetas de uma mesma decisão num ADR só e chegou a 21 | Um ADR por decisão, no formato Nygard, com passo a passo para eu testar cada decisão | _(preencher)_ | `docs/adr/README.md` |
+| D34 | PRs 8 e 9 | Ofereceu juntá-los para ganhar tempo | Manter separados | _(preencher)_ | `CLAUDE.md` (ordem de trabalho) |
+| D35 | Premissas técnicas não cobertas pelas decisões | Redigiu as premissas PT-01 a PT-10 | _(preencher: aceitas ou alteradas)_ | _(preencher)_ | `docs/spec.md` seção 13 |
 
 ## 4. Intervenções (mínimo 5)
 
@@ -111,7 +134,7 @@ Como garanto a correção do que o agente entrega, além dos testes que ele mesm
 | Planejamento e configuração do GitHub | 08/12 21:16 | 08/12 22:51 | ~1h35 |
 | PR 1: fundação | 08/12 22:51 | 08/12 23:49 | ~1h |
 | PR 2: PRD | 08/12 23:51 | 09/12 00:15 | ~25min |
-| PR 3: spec e ADRs | _(preencher)_ | _(preencher)_ | |
+| PR 3: spec e ADRs | 09/12 00:20 | _(preencher)_ | |
 
 - Tempo total aproximado: _(preencher no fim)_
 - Percentual estimado de código escrito por agentes: _(preencher no fim)_
