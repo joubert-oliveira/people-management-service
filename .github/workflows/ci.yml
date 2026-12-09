@@ -26,7 +26,8 @@ jobs:
       - run: chmod +x gradlew
 
       # Unitários, ArchUnit, integração com Testcontainers, cobertura (JaCoCo) e formatação (Spotless).
-      - run: ./gradlew check --no-daemon
+      # --warning-mode fail: qualquer recurso obsoleto do Gradle quebra o build (AI_USAGE, intervenção 2).
+      - run: ./gradlew check --no-daemon --warning-mode fail
 
       - name: Relatórios de teste e cobertura
         if: always()
