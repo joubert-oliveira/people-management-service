@@ -12,7 +12,8 @@ Uma linha por PR, atualizada no próprio PR.
 | 2 | PRD | Ambos: o agente perguntou as pendências e redigiu; eu decidi e revisei | `78436b4` (merge `a20405b`) |
 | 3 | Spec e ADRs | Ambos: o agente perguntou e redigiu a spec e os ADRs; eu decidi e revisei | `432696a`, `9515735`, `0a05672`, `752da38`, `f41b3e1` (merge `9d599b6`) |
 | 4 | Esqueleto e salvaguardas | Agente livre; build rodado e revisado por mim | `41c5d5c`, `613c8d3`, `e855177`, `6521205`, `5066483`, `18fca2f` (merge `10098f0`) |
-| 5 | Configuração do agente | Agente livre, com revisão minha | _(preencher após o merge)_ |
+| 5 | Configuração do agente | Agente livre, com revisão minha | `c913d42`, `792d021`, `d001f49`, `ad2cc90`, `4282e6e` (merge `3ac683e`) |
+| 6 | Kit de skills v1 | Ambos: eu decidi os pontos em aberto; o agente redigiu as skills e os ADRs 0022 e 0023 e testou os scripts; eu revisei | _(preencher após o merge)_ |
 
 ## O que cada PR precisa mostrar
 
