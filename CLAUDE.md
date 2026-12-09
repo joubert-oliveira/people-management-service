@@ -4,7 +4,7 @@ Serviço backend do time de Gente & Gestão para gerenciar colaboradores, depart
 
 ## Estado atual
 
-PRs 1 a 4 concluídos: fundação, PRD, spec e ADRs, e o esqueleto com as salvaguardas. Em andamento: PR 5, a configuração do agente. Ainda não existem skills nem features. Não escreva código de funcionalidade antes do kit de skills (PR 6).
+PRs 1 a 5 concluídos: fundação, PRD, spec e ADRs, esqueleto com as salvaguardas e configuração do agente. Em andamento: PR 6, o kit de skills v1. Ainda não existem features; a primeira é o Department (PR 7), feita com as skills.
 
 Atualize esta seção a cada PR.
 
@@ -27,11 +27,15 @@ Hexagonal, no pacote `io.github.joubertoliveira.peoplemanagement` (spec, seção
 - `infrastructure`: adaptadores de saída (JPA, Outbox, mensageria) e configuração.
 - `interfaces`: adaptadores de entrada (REST, consumidores de eventos). Depende só de `application`.
 
+Dentro de cada camada, os pacotes são organizados por tipo (`domain.model`, `domain.exception`, `application.port.in`, `infrastructure.persistence.entity` etc.), conforme a spec, seção 2, e o ADR-0023. As exceções de domínio são traduzidas pela aplicação em `ApplicationException`, e `interfaces` conhece só essa exceção (ADR-0022).
+
 Essas regras são verificadas pelo `ArchitectureTest`. Se uma regra impedir algo que parece necessário, pare e pergunte: a saída é um ADR novo, não contornar o teste.
 
 ## Skills
 
-A partir do PR 6, uma feature nova usa as skills de `.claude/skills/` nesta ordem: `domain-model`, `application-use-case`, `persistence-adapter`, `rest-adapter` e, se a feature emitir eventos, `messaging-adapter`. Cada skill tem um checklist; aplique-o antes de passar para a próxima.
+Uma feature nova usa as skills de `.claude/skills/` nesta ordem: `domain-model`, `application-use-case`, `persistence-adapter`, `rest-adapter` e, se a feature emitir eventos, `messaging-adapter`.
+
+Cada skill tem `SKILL.md`, `checklist.md`, `examples.md` e `scripts/validate.sh`. Ao terminar uma skill, rode o script dela (com `--static-only`, ele pula o Gradle) e aplique o checklist antes de passar para a próxima. Os exemplos usam o agregado fictício `Team`, que não existe no projeto: siga o padrão, não copie o nome. O desenho das skills está em `docs/ai-kit/README.md`.
 
 ## Ordem de trabalho
 
