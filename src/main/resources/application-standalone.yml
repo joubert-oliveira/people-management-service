@@ -1,0 +1,7 @@
+# Perfil sem container: H2 em memória no lugar do PostgreSQL (ADR-0012).
+# No PR 11, este perfil também troca o Kafka por Spring Events.
+spring:
+  datasource:
+    url: jdbc:h2:mem:people;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""

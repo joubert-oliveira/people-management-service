@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: people-management-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/people}
+    username: ${DB_USER:people}
+    password: ${DB_PASSWORD:people}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    locations: classpath:db/migration
+
+server:
+  port: 8080
