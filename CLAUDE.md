@@ -4,7 +4,7 @@ Serviço backend do time de Gente & Gestão para gerenciar colaboradores, depart
 
 ## Estado atual
 
-PRs 1 (fundação) e 2 (PRD) concluídos. Em andamento: PR 3, com a spec em `docs/spec.md` e os ADRs em `docs/adr/`. Ainda não existem código nem skills. Não escreva código de produção antes do esqueleto (PR 4) e do kit de skills (PR 6).
+PRs 1 a 3 (fundação, PRD, spec e ADRs) concluídos. Em andamento: PR 4, o esqueleto do projeto com as salvaguardas. Ainda não existem skills nem features. Não escreva código de funcionalidade antes do kit de skills (PR 6).
 
 Atualize esta seção a cada PR.
 
@@ -35,6 +35,22 @@ Cada fase é um PR:
 11. Mensageria (Kafka e Outbox)
 12. Operação (Actuator e logs estruturados)
 13. Fechamento (README, diagrama, AI_USAGE)
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `./gradlew test` | Testes unitários e de arquitetura (ArchUnit), sem Docker |
+| `./gradlew integrationTest` | Testes de integração com Testcontainers; exige Docker |
+| `./gradlew check` | Tudo: unitários, integração, cobertura mínima (JaCoCo) e formatação (Spotless) |
+| `./gradlew spotlessApply` | Formata o código no padrão google-java-format |
+| `docker compose up -d` e `./gradlew bootRun` | Sobe o PostgreSQL e a aplicação no perfil padrão |
+| `./gradlew bootRun --args='--spring.profiles.active=standalone'` | Sobe a aplicação sem container (H2) |
+
+Convenções que afetam as salvaguardas:
+
+- Testes de integração levam `@Tag("integration")`; sem a tag, o teste roda como unitário.
+- Classes de configuração ficam em `infrastructure.config`, que não conta para a cobertura.
 
 ## Fluxo de trabalho
 

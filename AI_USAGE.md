@@ -29,6 +29,7 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | Fundação do repositório (PR 1) | Agente livre, com revisão minha antes do commit | Ainda não existem skills, e a estrutura é pequena o bastante para revisar por inteiro. |
 | PRD (PR 2) | Ambos: o agente perguntou as pendências de negócio e redigiu; eu decidi as regras e revisei | As regras de negócio são decisão minha; a redação e a rastreabilidade (ids de regras e critérios de aceite) podem ser delegadas. |
 | Spec e ADRs (PR 3) | Ambos: o agente perguntou em cinco rodadas e redigiu a spec e os 21 ADRs; eu decidi e revisei | As decisões técnicas são minhas; a redação, a rastreabilidade com o PRD e o passo a passo de teste de cada ADR podem ser delegados. |
+| Esqueleto e salvaguardas (PR 4) | Agente livre, com o build rodado por mim na minha máquina | Ainda não há skills; o esqueleto é feito antes delas (D2). O agente não consegue baixar dependências no ambiente dele, então a verificação do build é minha. |
 
 **Como foi o início, antes das skills:** os PRs 1 a 5 (fundação, PRD, spec e ADRs, esqueleto com salvaguardas, configuração do agente) são feitos sem skills. As skills são criadas no PR 6, antes da primeira feature (PR 7), porque o enunciado exige que elas construam partes do sistema.
 
@@ -71,12 +72,17 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | D33 | Formato e granularidade dos ADRs | Listou as opções (um por decisão ou agrupados; Nygard, MADR ou enxuto). Ao escrever, juntou facetas de uma mesma decisão num ADR só e chegou a 21 | Um ADR por decisão, no formato Nygard, com passo a passo para eu testar cada decisão | Um ADR por decisão facilita encontrar e substituir uma decisão sem mexer nas outras. O Nygard é curto, e o passo a passo de teste foi pedido meu: quero conseguir provar cada decisão depois de implementada, não só descrevê-la. | `docs/adr/README.md` |
 | D34 | PRs 8 e 9 | Ofereceu juntá-los para ganhar tempo | Manter separados | Separados, os PRs mostram claramente o que mudou nas skills depois da primeira falha e o efeito disso na feature seguinte. É exatamente a evolução que o enunciado pede para registrar. | `CLAUDE.md` (ordem de trabalho) |
 | D35 | Premissas técnicas não cobertas pelas decisões | Redigiu as premissas PT-01 a PT-10 | Aceitas | São detalhes que as decisões anteriores não cobriam, mas que o código precisa ter definidos. Aceitei como estão porque seguem o comportamento mais comum, como página começando em 0 e desempate por id, ou decorrem de escolhas já feitas, como a coluna normalizada, que vem de rodar a mesma migration no PostgreSQL e no H2. Deixá-las escritas evita que o agente decida sozinho na hora de implementar. | `docs/spec.md` seção 13 |
+| D36 | Distribuição do Java no CI e na imagem Docker | Listou Temurin e Corretto sem recomendar | Corretto, a mesma do meu IntelliJ | _(preencher)_ | `.github/workflows/ci.yml`, `Dockerfile` |
+| D37 | Versão do PostgreSQL | Listou 17 e 18 sem recomendar | 18 | _(preencher)_ | `docker-compose.yml`, testes de integração |
+| D38 | Como validar o build, já que o agente não consegue baixar dependências | Listou três caminhos: liberar domínios para o agente, eu rodar na minha máquina, ou só pelo CI | Eu rodo o build na minha máquina | _(preencher)_ | Descrição do PR 4 |
+| D39 | Detalhes de ferramenta não cobertos pelos ADRs | Escolheu sozinho e registrou na descrição do PR: Gradle 9.9.2, springdoc 3.2.0, Spotless 8.11.0, ArchUnit 1.5.1 (biblioteca, sem engine), BOM do Boot via `platform`, imagem Alpine, perfil `app` no Compose | _(preencher: aceitos ou alterados)_ | _(preencher)_ | `build.gradle.kts`, `Dockerfile`, `docker-compose.yml` |
 
 ## 4. Intervenções (mínimo 5)
 
 | # | O que o agente fez | Como detectei | Como corrigi | O que mudou para não se repetir |
 |---|---|---|---|---|
 | 1 | No PR 2, ao registrar as decisões D4 a D11, inseriu as linhas depois de uma linha em branco. No Markdown, elas deixaram de fazer parte da tabela de decisões e apareceram como texto solto. | Revisando o `AI_USAGE.md` antes do commit. | O agente removeu a linha em branco e conferiu a estrutura de todas as tabelas dos arquivos alterados: cabeçalho e mesmo número de colunas em cada linha. | Por enquanto, a conferência das tabelas é feita a cada edição. Candidata a virar checagem automática quando houver CI (PR 4). |
+| 2 | No PR 4, registrou a tarefa `integrationTest` no `build.gradle.kts` com a sintaxe `by tasks.registering`, que o Gradle 9 marca como obsoleta e o Gradle 10 vai remover. | Rodando `./gradlew check --warning-mode all` na minha máquina, depois de o Gradle avisar que havia recursos obsoletos no build. | O agente trocou pela forma recomendada, `tasks.register<Test>("integrationTest")`. | _(preencher)_ |
 
 ## 5. Evolução das skills
 
@@ -134,7 +140,8 @@ Como garanto a correção do que o agente entrega, além dos testes que ele mesm
 | Planejamento e configuração do GitHub | 08/12 21:16 | 08/12 22:51 | ~1h35 |
 | PR 1: fundação | 08/12 22:51 | 08/12 23:49 | ~1h |
 | PR 2: PRD | 08/12 23:51 | 09/12 00:15 | ~25min |
-| PR 3: spec e ADRs | 09/12 00:20 | _(preencher)_ | |
+| PR 3: spec e ADRs | 09/12 00:20 | 09/12 13:00 | ~1h, mais a revisão |
+| PR 4: esqueleto e salvaguardas | 09/12 13:02 | _(preencher)_ | |
 
 - Tempo total aproximado: _(preencher no fim)_
 - Percentual estimado de código escrito por agentes: _(preencher no fim)_
