@@ -42,7 +42,8 @@ Cada fase é um PR:
 - Branches seguem `<tipo>/<descricao-em-kebab-case>`, com os tipos do Conventional Commits: `feat`, `fix`, `docs`, `chore`, `refactor`, `test`, `ci`, `build`. Exemplo: `feat/department-creation`.
 - Mensagens de commit seguem o Conventional Commits.
 - Nunca faça commit, push ou abra PR sem aprovação explícita do autor no chat. Mostre o que mudou e espere.
-- Todo PR atualiza o `AI_USAGE.md` (decisões, intervenções, tempo) e inclui a sessão exportada em `docs/ai-sessions/`, revisada conforme `docs/ai-sessions/README.md`.
+- Todo PR atualiza o `AI_USAGE.md` (decisões, intervenções, tempo) e a sua linha no índice de `docs/ai-sessions/README.md`.
+- As sessões com o agente não são exportadas. A evidência de uso do agente fica na descrição dos PRs e nos commits, conforme `docs/ai-sessions/README.md`: diga qual skill ou agente produziu cada parte e mantenha as correções feitas à mão em commits separados.
 
 ## Dados e segredos
 

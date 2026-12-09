@@ -35,7 +35,8 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | Nº | Decisão | O que o agente sugeriu | O que eu decidi | Por quê | Referência |
 |---|---|---|---|---|---|
 | D1 | Como tratar as ambiguidades do enunciado | Listou três caminhos sem recomendar: decidir e documentar, perguntar ao banco só o crítico, perguntar tudo antes | Decidir e documentar as premissas no PRD | _(preencher)_ | `docs/prd.md` (PR 2) |
-| D2 | Quando criar as skills | Construir primeiro uma fatia (Department ou Position) sem skills, revisada linha a linha, e extrair as skills dela | Criar as skills antes das features; o esqueleto do projeto vem antes das skills, sem skill | O enunciado exige que as skills construam partes do sistema | Sessão de planejamento em `docs/ai-sessions/` |
+| D2 | Quando criar as skills | Construir primeiro uma fatia (Department ou Position) sem skills, revisada linha a linha, e extrair as skills dela | Criar as skills antes das features; o esqueleto do projeto vem antes das skills, sem skill | O enunciado exige que as skills construam partes do sistema | `CLAUDE.md` (ordem de trabalho) |
+| D3 | Como evidenciar o uso do agente | Exportar as sessões, revisá-las e salvá-las em `docs/ai-sessions/` | Não exportar sessões; a evidência fica nos PRs e commits, indexados em `docs/ai-sessions/README.md` | _(preencher)_ | `docs/ai-sessions/README.md` |
 
 As decisões de negócio e de arquitetura tomadas nas rodadas de perguntas de 08/12 entram nesta tabela junto com o PRD (PR 2) e os ADRs (PR 3), cada uma com a sua referência.
 

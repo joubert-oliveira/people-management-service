@@ -1,33 +1,34 @@
-# Sessões com agentes
+# Evidências de uso de agentes
 
-Esta pasta guarda as sessões exportadas do trabalho com agentes de IA. Elas são a evidência de como o kit de skills e o agente foram usados para construir o sistema, e de onde o agente errou.
+As sessões com o agente não são exportadas. A evidência de como o agente e o kit de skills construíram o sistema fica nos pull requests e nos commits, e esta pasta reúne o índice dessa evidência.
 
-## Como exportar
+## Índice por PR
 
-- **Claude Code:** comando `/export` ao fim da sessão.
-- **App do Claude (web ou desktop):** Settings > Privacy > Export data. O link chega por e-mail e expira em 24 horas. O arquivo traz todo o histórico da conta: extraia só a conversa da sessão.
+Uma linha por PR, atualizada no próprio PR.
 
-## Nome dos arquivos
+| PR | Fase | Quem produziu (skill, agente livre, eu, ambos) | Commits relevantes |
+|---|---|---|---|
+| 1 | Fundação do repositório | Agente livre, com revisão minha antes do commit | _(preencher após o merge)_ |
 
-`AAAA-MM-DD_pr-NN_<assunto>.md`, por exemplo `2026-12-08_pr-01_planejamento.md`. Uma sessão que atende a mais de um PR usa o número do primeiro.
+## O que cada PR precisa mostrar
 
-## Revisão antes do commit
+Na descrição do PR:
 
-Toda sessão é revisada manualmente antes de entrar no repositório. Substitua cada trecho removido por `[REDIGIDO: motivo]`, para que fique claro que houve remoção.
+- a fase do plano e a seção da spec ou o ADR que ele implementa;
+- qual skill ou agente produziu cada parte;
+- o que foi corrigido à mão e por quê (vira intervenção no `AI_USAGE.md`);
+- como o resultado foi verificado.
 
-Remover ou substituir:
+Nos commits:
 
-- [ ] caminhos absolutos da máquina local (trocar por `<repo>`);
-- [ ] nome de usuário do sistema operacional;
-- [ ] e-mails e telefones;
-- [ ] tokens, chaves, senhas, connection strings e qualquer conteúdo de `.env`;
-- [ ] códigos de verificação e links de autenticação;
-- [ ] nomes de empresas e de pessoas que não aparecem no enunciado;
-- [ ] qualquer dado pessoal real.
+- mensagens no padrão Conventional Commits, uma mudança lógica por commit;
+- correções feitas à mão sobre a saída do agente em commits separados, para que o histórico mostre o que o agente entregou e o que foi ajustado.
 
-Manter, sem reescrever:
+## O que nunca entra em PR, commit ou nesta pasta
 
-- os prompts na íntegra;
-- as respostas e as ações do agente, inclusive os erros: eles são a matéria-prima das intervenções registradas no `AI_USAGE.md`.
-
-A revisão remove dados; ela nunca corrige ou melhora o que o agente fez.
+- caminhos absolutos da máquina local e nome de usuário do sistema operacional;
+- e-mails e telefones;
+- tokens, chaves, senhas, connection strings e qualquer conteúdo de `.env`;
+- códigos de verificação e links de autenticação;
+- nomes de empresas e de pessoas que não aparecem no enunciado;
+- qualquer dado pessoal real.
