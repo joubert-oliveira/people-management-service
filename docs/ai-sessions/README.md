@@ -1,0 +1,34 @@
+# Evidências de uso de agentes
+
+As sessões com o agente não são exportadas. A evidência de como o agente e o kit de skills construíram o sistema fica nos pull requests e nos commits, e esta pasta reúne o índice dessa evidência.
+
+## Índice por PR
+
+Uma linha por PR, atualizada no próprio PR.
+
+| PR | Fase | Quem produziu (skill, agente livre, eu, ambos) | Commits relevantes |
+|---|---|---|---|
+| 1 | Fundação do repositório | Agente livre, com revisão minha antes do commit | _(preencher após o merge)_ |
+
+## O que cada PR precisa mostrar
+
+Na descrição do PR:
+
+- a fase do plano e a seção da spec ou o ADR que ele implementa;
+- qual skill ou agente produziu cada parte;
+- o que foi corrigido à mão e por quê (vira intervenção no `AI_USAGE.md`);
+- como o resultado foi verificado.
+
+Nos commits:
+
+- mensagens no padrão Conventional Commits, uma mudança lógica por commit;
+- correções feitas à mão sobre a saída do agente em commits separados, para que o histórico mostre o que o agente entregou e o que foi ajustado.
+
+## O que nunca entra em PR, commit ou nesta pasta
+
+- caminhos absolutos da máquina local e nome de usuário do sistema operacional;
+- e-mails e telefones;
+- tokens, chaves, senhas, connection strings e qualquer conteúdo de `.env`;
+- códigos de verificação e links de autenticação;
+- nomes de empresas e de pessoas que não aparecem no enunciado;
+- qualquer dado pessoal real.

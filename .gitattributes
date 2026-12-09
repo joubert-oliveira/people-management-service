@@ -1,0 +1,12 @@
+# Normaliza finais de linha no repositório (LF) e deixa o Git converter no checkout.
+* text=auto
+
+# Scripts executados por bash (inclusive o Git Bash no Windows) precisam de LF.
+*.sh text eol=lf
+gradlew text eol=lf
+
+# Scripts do Windows precisam de CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+*.jar binary
