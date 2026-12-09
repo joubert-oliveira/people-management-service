@@ -80,7 +80,7 @@ O prefixo de versão das rotas é definido na spec.
 
 ## 6. Premissas
 
-Pontos que o enunciado e as decisões acima não cobrem. Foram redigidos pelo agente e precisam ser confirmados ou alterados pelo autor antes do merge.
+Pontos que o enunciado e as decisões acima não cobrem. Foram redigidos pelo agente e aceitos pelo autor no PR 2 (AI_USAGE, D11).
 
 - **P-01.** Todo colaborador é criado com status ativo.
 - **P-02.** A data de criação é definida pelo sistema no momento da criação e nunca muda.
