@@ -18,7 +18,7 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | Hook `PreToolUse` que bloqueia arquivos sensíveis | PR 1 | Segunda camada: cobre comandos que as regras de permissão não analisam, como `python -c "open('.env')"`, e comandos que exibem variáveis de ambiente. |
 | Hooks de formatação e de testes ao fim da tarefa | PR 5 | _(preencher)_ |
 | Subagente revisor | PR 5 | _(preencher)_ |
-| Skills em `.claude/skills/` | PR 6 | _(preencher)_ |
+| Skills em `.claude/skills/` | PR 6 | Dar ao agente o padrão de cada camada, com exemplo, checklist e script de validação, antes da primeira feature (D2, D32). |
 
 ## 2. Divisão do trabalho
 
@@ -32,6 +32,7 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | Esqueleto e salvaguardas (PR 4) | Agente livre, com o build rodado por mim na minha máquina | Ainda não há skills; o esqueleto é feito antes delas (D2). O agente não consegue baixar dependências no ambiente dele, então a verificação do build é minha. |
 | Configuração do GitHub depois do PR 4: CI obrigatório e só merge commit no ruleset | Agente, pelo navegador | Tarefa operacional. A confirmação em duas etapas eu digitei. |
 | Configuração do agente (PR 5) | Agente livre, com revisão minha | Ainda não há skills. Os hooks foram testados pelo agente com um `gradlew` falso antes de ligar. |
+| Kit de skills v1 (PR 6) | Ambos: eu decidi os pontos em aberto (D51 a D54); o agente redigiu as cinco skills e os ADRs 0022 e 0023 e testou os scripts; eu revisei | As skills fixam o padrão de todo o código que vem depois, então as escolhas que mudam a arquitetura são minhas. A redação, os exemplos e os testes dos scripts podem ser delegados. |
 
 **Como foi o início, antes das skills:** os PRs 1 a 5 (fundação, PRD, spec e ADRs, esqueleto com salvaguardas, configuração do agente) são feitos sem skills. As skills são criadas no PR 6, antes da primeira feature (PR 7), porque o enunciado exige que elas construam partes do sistema.
 
@@ -89,6 +90,11 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 | D48 | Categorias de dados que nunca chegam ao modelo | Listou quatro categorias sem recomendar. Quando só segredos foi marcado, apontou o conflito com o `CLAUDE.md` e o ADR-0009 e perguntou de novo | As quatro: segredos e credenciais, dados pessoais reais, dados e logs de produção, informação interna do banco | Num banco, segredo não é o único risco: dados pessoais, dados de produção e informação interna também não podem sair da máquina. Na primeira resposta marquei só segredos; o agente apontou que isso contradizia o que eu mesmo já tinha decidido no `CLAUDE.md` e no ADR-0009, e corrigi. | `docs/ai-kit/data-policy.md` |
 | D49 | CI falhar quando o build usa recurso obsoleto | Propôs `--warning-mode fail` depois da intervenção 2 | Aplicar | A intervenção 2 mostrou que um recurso obsoleto passa despercebido se for só um aviso. Fazendo o CI falhar, o erro aparece no PR em vez de estourar na próxima versão do Gradle. | `.github/workflows/ci.yml` |
 | D50 | Detalhes dos hooks e permissões que não foram perguntados | Escolheu sozinho: o hook de testes só roda se houver mudança no código; lista de domínios de documentação liberados; manteve `git reset --hard` proibido; deu ao revisor o Bash para ler o `git diff` | Aceitos | Conferi cada detalhe e todos seguem a intenção das decisões: o hook de testes não gasta tempo quando nada mudou, a lista de domínios é só de documentação oficial, o `reset --hard` apaga trabalho sem volta, e o revisor precisa do `git diff` para saber o que mudou. | `.claude/settings.json`, `.claude/hooks/` |
+| D51 | Como a API distingue os erros de negócio sem depender do domínio | Apontou que o tratamento de erros, em `interfaces`, precisaria conhecer as exceções de domínio, o que contraria o ADR-0003 e a regra do ArchUnit; listou as opções (a aplicação traduzir, ou abrir uma exceção na regra) sem recomendar | A aplicação traduz: `ApplicationException` com um `ErrorCode`, e `interfaces` conhece só ela | _(preencher)_ | `docs/adr/` ADR-0022 |
+| D52 | Organização dos pacotes dentro de cada camada | Listou as opções (por agregado ou por tipo de classe) sem recomendar | Por tipo: `domain.model`, `domain.exception`, `application.port.in` e assim por diante | _(preencher)_ | `docs/adr/` ADR-0023 |
+| D53 | Com que código ilustrar os exemplos das skills | Listou as opções sem recomendar | Um agregado fictício, `Team`, que não existe no projeto | _(preencher)_ | `.claude/skills/*/examples.md` |
+| D54 | O que os scripts de validação das skills conferem | Listou as opções sem recomendar | Os padrões proibidos de cada camada, por busca no código, e o `ArchitectureTest` | _(preencher)_ | `.claude/skills/*/scripts/validate.sh` |
+| D55 | Detalhes das skills que não foram perguntados | Escolheu sozinho: `ErrorCode` com categoria; erros de busca lançados pela aplicação; `saveAndFlush` com a constraint traduzida pelo nome; nomes dos pacotes e das classes; `DomainEvent` selada, com `switch` que obriga a mapear o tópico de cada evento novo; catálogo de títulos de erro com `switch` sobre o `ErrorCode`; teste de controller com `MockMvcBuilders.standaloneSetup`; opção `--static-only` nos scripts; a lista de recortes não adotados na documentação do kit | _(preencher)_ | _(preencher)_ | ADR-0022, ADR-0023, `.claude/skills/`, `docs/ai-kit/README.md` |
 
 ## 4. Intervenções (mínimo 5)
 
@@ -101,6 +107,11 @@ A documentação do kit de skills descreve o desenho. Este diário registra o qu
 
 | Skill | Primeira versão (PR 6) | Versão final | O que mudou e por quê |
 |---|---|---|---|
+| `domain-model` | Passos para value objects, agregado (`create` e `restore`, sem setters), eventos, porta, serviço de unicidade e exceções seladas; checklist; exemplos com `Team`; script com 4 buscas e o `ArchitectureTest` | | |
+| `application-use-case` | Porta de entrada, comando, DTO e serviço com `@Transactional`, tradução de exceções (ADR-0022), `Clock` injetado e eventos entregues ao Outbox; teste com Mockito; script com 3 buscas, conferência de `@Service` e `@Transactional` e o `ArchitectureTest` | | |
+| `persistence-adapter` | Migration portável com constraints nomeadas, entidade, repositório, mapper manual, adaptador com `saveAndFlush` e tradução de constraint; testes do mapper e de integração; script com 7 buscas e o `ArchitectureTest` | | |
+| `rest-adapter` | Controller em `/api/v1` com a porta de entrada, requisição validada, resposta, springdoc, tratamento de erros em Problem Details com catálogo; teste com `standaloneSetup` e de integração; script com 4 buscas e o `ArchitectureTest` | | |
+| `messaging-adapter` | Envelope com `switch` sobre os eventos, Outbox, relay por polling, publicadores Kafka e Spring Events, consumidores idempotentes, logs sem dado pessoal; exemplos ainda não compilados; script com 4 buscas e o `ArchitectureTest` | | |
 
 ## 6. Prompts e skills
 
@@ -139,6 +150,7 @@ Como garanto a correção do que o agente entrega, além dos testes que ele mesm
 - Regras de permissão e hook contra leitura de segredos (PR 1).
 - ArchUnit, JaCoCo com 80% de cobertura, Spotless e CI obrigatório no ruleset da `main` (PR 4).
 - Hooks de formatação e de testes ao fim da tarefa, e subagente revisor (PR 5).
+- Scripts de validação de cada skill (PR 6): buscas pelos erros típicos da camada e o `ArchitectureTest`. Antes da entrega, rodaram no esqueleto, no código dos próprios exemplos e contra violações plantadas numa cópia; o teste com os exemplos pegou um falso positivo, corrigido antes da revisão.
 - Critérios de aceite numerados no PRD e citados pelos testes (PR 2 em diante).
 
 ## 8. O que eu não deleguei, e por quê
@@ -155,7 +167,8 @@ Como garanto a correção do que o agente entrega, além dos testes que ele mesm
 | PR 2: PRD | 08/12 23:51 | 09/12 00:15 | ~25min |
 | PR 3: spec e ADRs | 09/12 00:20 | 09/12 13:00 | ~1h, mais a revisão |
 | PR 4: esqueleto e salvaguardas | 09/12 13:02 | 09/12 14:20 | ~1h20 |
-| PR 5: configuração do agente | 09/12 14:30 | _(preencher)_ | |
+| PR 5: configuração do agente | 09/12 14:30 | 09/12 16:03 | ~1h35 |
+| PR 6: kit de skills v1 | 09/12 16:04 | _(preencher)_ | |
 
 - Tempo total aproximado: _(preencher no fim)_
 - Percentual estimado de código escrito por agentes: _(preencher no fim)_

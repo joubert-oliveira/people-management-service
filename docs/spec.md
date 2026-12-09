@@ -36,6 +36,10 @@ Verificadas por ArchUnit no build (ADR-0019):
 4. `interfaces` depende só de `application`. Controllers e consumidores não enxergam o domínio (ADR-0003).
 5. Classes de `domain` não são anotadas com `@Entity`; entidades JPA vivem em `infrastructure.persistence` (ADR-0004).
 
+### Pacotes (ADR-0023)
+
+Dentro de cada camada, as classes são agrupadas por tipo: `domain.model`, `domain.event`, `domain.service`, `domain.exception`, `domain.port`, `domain.shared`; `application.port.in`, `application.service`, `application.command`, `application.dto`, `application.exception`; `infrastructure.persistence.{entity,repository,mapper,adapter}`, `infrastructure.messaging`, `infrastructure.config`; `interfaces.rest.{controller,request,response,error}`, `interfaces.messaging`.
+
 ### Portas (ADR-0002)
 
 - **Saída, no domínio** (`domain.port`): `DepartmentRepository`, `PositionRepository`, `EmployeeRepository` e `DomainEventOutbox`. Implementadas em `infrastructure`.
@@ -95,14 +99,19 @@ O snapshot tem id, nome, e-mail, `departmentId`, `positionId`, status e `created
 - `EmployeeEmailUniquenessService` rejeita e-mail já usado por qualquer colaborador, consultando `EmployeeRepository`.
 - O banco tem constraint única nas mesmas colunas. Uma violação de constraint que escape da checagem (concorrência) é traduzida para o mesmo erro de negócio.
 
-### Exceções de domínio
+### Exceções e códigos de erro (ADR-0015, ADR-0022)
 
-| Exceção | Causa | HTTP (ADR-0015) |
-|---|---|---|
-| `InvalidDomainValueException` | Value object inválido | 400 |
-| `DuplicateDepartmentNameException`, `DuplicateCostCenterCodeException`, `DuplicateEmailException` | Unicidade violada | 409 |
-| `ReferencedDepartmentNotFoundException`, `ReferencedPositionNotFoundException` | Criação de colaborador com referência inexistente | 422 |
-| `EmployeeNotFoundException` | Inativação de id inexistente | 404 |
+As exceções de domínio estendem a classe selada `DomainException` e representam violações de invariantes. A aplicação as traduz em `ApplicationException` com um `ErrorCode`; a camada `interfaces` só conhece a `ApplicationException`.
+
+| Origem | Causa | `ErrorCode` | Categoria | HTTP |
+|---|---|---|---|---|
+| `InvalidDomainValueException` (domínio) | Value object inválido | `VALIDATION_ERROR` | `INVALID` | 400 |
+| `DuplicateDepartmentNameException` (domínio) | Nome de departamento já usado | `DUPLICATE_DEPARTMENT_NAME` | `CONFLICT` | 409 |
+| `DuplicateCostCenterCodeException` (domínio) | Centro de custo já usado | `DUPLICATE_COST_CENTER_CODE` | `CONFLICT` | 409 |
+| `DuplicateEmailException` (domínio) | E-mail já usado | `DUPLICATE_EMAIL` | `CONFLICT` | 409 |
+| Caso de uso | Departamento informado não existe | `REFERENCED_DEPARTMENT_NOT_FOUND` | `UNPROCESSABLE` | 422 |
+| Caso de uso | Cargo informado não existe | `REFERENCED_POSITION_NOT_FOUND` | `UNPROCESSABLE` | 422 |
+| Caso de uso | Colaborador da rota não existe | `EMPLOYEE_NOT_FOUND` | `NOT_FOUND` | 404 |
 
 ## 4. Paginação e ordenação (ADR-0016)
 
@@ -163,7 +172,7 @@ Todas as respostas de erro usam Problem Details (RFC 9457), com `Content-Type: a
 }
 ```
 
-Erros de validação de entrada (400) acrescentam `errors`, uma lista de `{ "field", "message" }`. Nenhuma resposta de erro repete o e-mail ou o nome enviados.
+Erros de validação de entrada (400) acrescentam `errors`, uma lista de `{ "field", "message" }`. Nenhuma resposta de erro repete o e-mail ou o nome enviados. O `type` é derivado do `ErrorCode` (seção 3): `DUPLICATE_EMAIL` vira `/problems/duplicate-email`.
 
 | `type` | Status |
 |---|---|

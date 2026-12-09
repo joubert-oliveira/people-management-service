@@ -10,7 +10,7 @@ Cada decisão listada no `AI_USAGE.md` (seção 3) aponta para o ADR corresponde
 |---|---|---|
 | [ADR-0001](0001-arquitetura-hexagonal.md) | Arquitetura hexagonal em quatro camadas | Aceito |
 | [ADR-0002](0002-localizacao-das-portas.md) | Portas de saída no domínio, portas de entrada na aplicação | Aceito |
-| [ADR-0003](0003-fronteira-da-camada-de-aplicacao.md) | Spring permitido na aplicação e casos de uso devolvendo DTOs | Aceito |
+| [ADR-0003](0003-fronteira-da-camada-de-aplicacao.md) | Spring permitido na aplicação e casos de uso devolvendo DTOs | Aceito, complementado pelo ADR-0022 |
 | [ADR-0004](0004-persistencia-separada-do-dominio.md) | Entidades JPA separadas do domínio, com mapper manual | Aceito |
 | [ADR-0005](0005-uuid-gerado-no-dominio.md) | Identificadores UUID gerados no domínio | Aceito |
 | [ADR-0006](0006-eventos-registrados-pelo-agregado.md) | Eventos de domínio registrados pelo agregado | Aceito |
@@ -29,3 +29,5 @@ Cada decisão listada no `AI_USAGE.md` (seção 3) aponta para o ADR corresponde
 | [ADR-0019](0019-salvaguardas-automaticas.md) | Salvaguardas automáticas no build e no CI | Aceito |
 | [ADR-0020](0020-fluxo-de-trabalho-no-git.md) | Branches semânticas, Conventional Commits e merge commit | Aceito |
 | [ADR-0021](0021-kit-de-skills-e-configuracao-do-agente.md) | Kit de skills por camada e configuração do agente | Aceito |
+| [ADR-0022](0022-excecoes-traduzidas-pela-aplicacao.md) | Exceções de domínio traduzidas pela camada de aplicação | Aceito |
+| [ADR-0023](0023-pacotes-por-tipo.md) | Pacotes organizados por tipo dentro de cada camada | Aceito |
