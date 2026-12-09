@@ -11,7 +11,8 @@ Uma linha por PR, atualizada no próprio PR.
 | 1 | Fundação do repositório | Agente livre, com revisão minha antes do commit | `9309fd9`, `bfc8921` (merge `414ad17`) |
 | 2 | PRD | Ambos: o agente perguntou as pendências e redigiu; eu decidi e revisei | `78436b4` (merge `a20405b`) |
 | 3 | Spec e ADRs | Ambos: o agente perguntou e redigiu a spec e os ADRs; eu decidi e revisei | `432696a`, `9515735`, `0a05672`, `752da38`, `f41b3e1` (merge `9d599b6`) |
-| 4 | Esqueleto e salvaguardas | Agente livre; build rodado e revisado por mim | _(preencher após o merge)_ |
+| 4 | Esqueleto e salvaguardas | Agente livre; build rodado e revisado por mim | `41c5d5c`, `613c8d3`, `e855177`, `6521205`, `5066483`, `18fca2f` (merge `10098f0`) |
+| 5 | Configuração do agente | Agente livre, com revisão minha | _(preencher após o merge)_ |
 
 ## O que cada PR precisa mostrar
 
