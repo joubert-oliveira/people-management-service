@@ -1,16 +1,30 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-settings.json",
   "permissions": {
-    "ask": [
+    "allow": [
+      "Bash(./gradlew test *)",
+      "Bash(./gradlew spotlessApply *)",
+      "Bash(./gradlew check *)",
+      "Bash(./gradlew integrationTest *)",
+      "Bash(./gradlew bootRun *)",
+      "Bash(docker compose *)",
+      "WebFetch(domain:docs.spring.io)",
+      "WebFetch(domain:docs.gradle.org)",
+      "WebFetch(domain:docs.oracle.com)",
+      "WebFetch(domain:java.testcontainers.org)",
+      "WebFetch(domain:archunit.org)",
+      "WebFetch(domain:springdoc.org)",
+      "WebFetch(domain:kafka.apache.org)",
+      "WebFetch(domain:documentation.red-gate.com)",
+      "WebFetch(domain:docs.jboss.org)",
+      "WebFetch(domain:docs.github.com)",
+      "WebFetch(domain:code.claude.com)"
+    ],
+    "deny": [
       "Bash(git commit *)",
       "Bash(git push *)",
       "Bash(gh pr create *)",
-      "Bash(gh pr merge *)"
-    ],
-    "deny": [
-      "Bash(git push --force *)",
-      "Bash(git push -f *)",
-      "Bash(git push --force-with-lease *)",
+      "Bash(gh pr merge *)",
       "Bash(git reset --hard *)",
       "Read(.env)",
       "Read(.env.*)",
@@ -34,6 +48,29 @@
             "type": "command",
             "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/block-sensitive-files.sh\"",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/format-java.sh\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run-unit-tests.sh\"",
+            "timeout": 600
           }
         ]
       }
